@@ -2,6 +2,8 @@
 
 A picture timer for young kids, built with autistic children in mind. It shows how much time is left and what comes next. Static files, no build step, no accounts, nothing collected.
 
+Live at https://timer.northidaholabs.com. Pushing to `main` publishes it (GitHub Pages).
+
 Two looks: **Fun**, the default (an animal walks along stepping stones to what comes next, with its noise and stars at the end) and **Quiet** (a drink goes down, soft chime). Three kinds: countdown, waiting (no known length, so nothing counts down) and taking turns.
 
 ## Run and test

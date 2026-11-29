@@ -2,7 +2,7 @@
 // server. The offline copy is taken whole, once per release, and matched with its ?v=, so releases never mix.
 // Bump CACHE and every ?v= (here, index.html and app.js) together.
 const CACHE = 'quiet-timer-v1';
-const FILES = ['./', 'index.html', 'styles.css?v=1', 'app.js?v=1', 'clock.js?v=1', 'pictures.js?v=1', 'sound.js?v=1', 'icon.svg', 'manifest.webmanifest', 'pages.css', 'guide.html', 'privacy.html'];
+const FILES = ['./', 'index.html', 'styles.css?v=1', 'app.js?v=1', 'clock.js?v=1', 'pictures.js?v=1', 'sound.js?v=1', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'pages.css', 'guide.html', 'privacy.html'];
 self.addEventListener('install', e => e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
