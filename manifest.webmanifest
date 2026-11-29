@@ -1,0 +1,2 @@
+{ "name": "Quiet timer", "short_name": "Timer", "start_url": "./", "display": "standalone", "orientation": "any", "background_color": "#EEF1EC", "theme_color": "#EEF1EC",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }
