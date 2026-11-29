@@ -14,11 +14,12 @@ const store = {
 // ---------- Settings (kept in this browser only) ----------
 const KEY = 'quiet-timer-settings-v1', RUN = 'quiet-timer-run-v1';
 const TIMES = [30, 60, 120, 180, 300, 600, 900, 1200, 1800, 2700, 3600];   // seconds
+// New visitors get the fun look.
 const DEFAULTS = {
   mode: 'countdown', sec: 300, childTime: true, times: [60, 120, 300, 600],
-  next: 'play', words: true, shape: 'drink', animal: 'frog', childAnimal: true, tune: 'chime', cheer: false, color: 'blue', palette: 'light', motion: 'auto', digits: false,
+  next: 'play', words: true, shape: 'walk', animal: 'frog', childAnimal: true, tune: 'fun', cheer: true, color: 'blue', palette: 'sky', motion: 'auto', digits: false,
   sound: true, soundButton: true, volume: 'normal', warn: 0, lock: true, again: true,
-  turns: 4, turnA: 'sun', turnB: 'moon',
+  turns: 4, turnA: 'frog', turnB: 'cat',
 };
 // Two looks. Each sets pictures, colours and sound in one go, and leaves times and what comes next alone.
 const LOOKS = {

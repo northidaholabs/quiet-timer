@@ -27,7 +27,7 @@ export async function launch(port = 9455) {
   const hold = async (sel, ms) => { const [x, y] = await at(sel); await mouse('mousePressed', x, y); await wait(ms); await mouse('mouseReleased', x, y); await wait(500); };
   const key = async (k, ms = 30) => { const code = { ' ': 'Space', Enter: 'Enter', Escape: 'Escape' }[k]; const p = { key: k, code, windowsVirtualKeyCode: { ' ': 32, Enter: 13, Escape: 27 }[k], text: k === ' ' ? ' ' : k === 'Enter' ? '\r' : undefined }; await send('Input.dispatchKeyEvent', { type: 'keyDown', ...p }); await wait(ms); await send('Input.dispatchKeyEvent', { type: 'keyUp', ...p }); await wait(60); };
   const shot = async n => { const r = await send('Page.captureScreenshot', { format: 'png' }); writeFileSync(n + '.png', Buffer.from(r.result.data, 'base64')); };
-  const set = async (o, url) => { await go(); await run(`localStorage.clear();sessionStorage.clear();localStorage.setItem('quiet-timer-settings-v1', JSON.stringify(${JSON.stringify(o)}));1`); await send('Page.navigate', { url: 'about:blank' }); await wait(200); await go(url); };
+  const set = async (o, url) => { await go(); await run(`localStorage.clear();sessionStorage.clear();localStorage.setItem('quiet-timer-settings-v1', JSON.stringify(${JSON.stringify({ shape: 'drink', tune: 'chime', cheer: false, palette: 'light', turnA: 'sun', turnB: 'moon', ...o })}));1`); await send('Page.navigate', { url: 'about:blank' }); await wait(200); await go(url); };
   return { run, size, go, click, hold, key, shot, set, send, errors, requests, close() { ws.close(); proc.kill(); } };
 }
 export const P = `document.getElementById('child').dataset.phase`;

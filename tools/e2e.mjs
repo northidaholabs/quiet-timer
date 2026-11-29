@@ -67,6 +67,9 @@ await b.set({ lock: false }); await b.click('#adults'); await b.hold('#gate-hold
 await b.click('#pick'); ok(await run(`JSON.parse(localStorage.getItem('quiet-timer-settings-v1')).animal`) === 'cat', 'tap changes the animal');
 await run('__osc.length=0'); await run(`document.querySelector('#times [data-sec="60"]').click();1`); await b.click('#go'); await wait(300); ok(await run('__osc.length') === 5 && await run('__osc[0].t-__osc[0].now') > 59, 'meow and tune set ahead', await run('JSON.stringify(__osc)'));
 const pos = async () => run(`document.getElementById('mover').getAttribute('transform')`); const a0 = await pos(); await run('skew(30e3)'); await wait(400); ok(a0 !== await pos() && Math.abs(await run(`document.querySelectorAll('.stone.used').length`) - 10) <= 1, 'half the stones used at half time'); await b.click('#adults'); await b.click('#c-stop'); await wait(100); ok(await run('__stops') >= 5, 'stopping takes the sounds back');
+// first visit, nothing saved
+await b.go(); await run('localStorage.clear();1'); await b.go(); ok(await run(`!!document.getElementById('mover') && document.documentElement.dataset.palette === 'sky' && child.hasAttribute('data-cheer')`), 'first visit is the fun look');
+await b.click('#adults'); await b.hold('#gate-hold', 3300); ok(await run(`document.querySelector('#looks [data-look="fun"]').getAttribute('aria-pressed')`) === 'true', 'Fun shown as chosen'); await b.click('#looks [data-look="quiet"]'); await b.go(); ok(await run(`!!document.getElementById('level')`), 'quiet stays once chosen');
 // offline
 await b.go(); await wait(1200); await b.send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 });
 await b.go(); console.log('offline phase', await run(`document.getElementById('child')?.dataset.phase ?? document.body.innerText.slice(0,60)`));
