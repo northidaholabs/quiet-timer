@@ -1,0 +1,8 @@
+{
+  "appId": "com.northidaholabs.timer",
+  "appName": "Quiet timer",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#D9F0FF"
+  }
+}

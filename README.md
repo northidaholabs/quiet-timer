@@ -30,6 +30,7 @@ node tools/e2e.mjs
 - `app.js`, `index.html`, `styles.css`: the screens, the press-and-hold gate and settings
 - `sw.js`: offline copy. On each release bump `CACHE` and every `?v=` (in `sw.js`, `index.html` and `app.js`) together.
 - `guide.html`, `privacy.html`: for parents, teachers and schools
+- `native/`: the Android app (Capacitor), its store draft and graphics
 
 ## Choices worth knowing
 
@@ -38,9 +39,23 @@ node tools/e2e.mjs
 - The ending always comes to the front, even if the gate was left open. A chime that would be late is dropped.
 - Setup links carry choices, never photos, and never turn sound on or off.
 
+## Android app
+
+`native/` wraps these same files. In the app only: the screen stays on while a timer runs, the back button can't leave a running timer, setup links point at the website, and there is no internet permission and no cloud backup. `native/scripts/build-www.mjs` swaps the few sentences that are only true of the website and stops if one has changed.
+
+Needs Java 21 and the Android SDK (path in `native/android/local.properties`):
+
+```bash
+cd native && npm install && npm run sync
+cd android && JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home ./gradlew assembleDebug bundleRelease
+```
+
+The bundle is signed only when `~/.android-keys/quiet-timer.properties` exists; keys and passwords stay outside the repo. Bump `versionCode` in `native/android/app/build.gradle` for each upload. App id: `com.northidaholabs.timer` (permanent once published). Checking by debugger holds the screen on, so check that part without one.
+
 ## Not done yet
 
 - Not tried with children, or on a real phone, iPad, Chromebook or smartboard. Sounds checked by timing, not by ear.
 - Two tabs open on the same running timer can both chime.
-- No Android app yet. The gate, palettes and animals are copied from the breathing pacer rather than shared.
+- The Android app has run only on an emulator (Android 16, WebView 133). Newer WebViews draw to the screen edges; check there. It may not ring in the background.
+- The gate, palettes and animals are copied from the breathing pacer rather than shared.
 - "Quiet timer" is a working name; no trademark search has been done.
