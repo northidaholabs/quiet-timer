@@ -1,7 +1,12 @@
 // Quiet timer: the screens, sound and settings. Timing lives in clock.js, pictures in pictures.js.
-import { createClock, clockText, spoken } from './clock.js?v=1';
-import { PICTURES, loadPhotos, addPhoto, removePhoto, ownKeys, hasPicture, pictureName, pictureSvg, animalArt, ANIMALS, isOwn, MAX_PHOTOS } from './pictures.js?v=1';
-import { chime, noise, cheer } from './sound.js?v=1';
+import { createClock, clockText, spoken } from './clock.js?v=2';
+import { PICTURES, loadPhotos, addPhoto, removePhoto, ownKeys, hasPicture, pictureName, pictureSvg, animalArt, ANIMALS, isOwn, MAX_PHOTOS } from './pictures.js?v=2';
+import { chime, noise, cheer } from './sound.js?v=2';
+
+// The same files run as the website and inside the Android app, where Capacitor adds native extras.
+const SITE = 'https://timer.northidaholabs.com/';
+const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+const plugin = name => (NATIVE && window.Capacitor.Plugins && window.Capacitor.Plugins[name]) || null;
 
 const $ = id => document.getElementById(id);
 const child = $('child'), gate = $('gate'), controls = $('controls'), settings = $('settings');
@@ -65,7 +70,7 @@ const LINK = { m: 'mode', t: 'sec', ct: 'childTime', ts: 'times', n: 'next', w: 
 function setupLink() {
   const q = new URLSearchParams();
   for (const [short, k] of Object.entries(LINK)) q.set(short, Array.isArray(s[k]) ? s[k].join('.') : String(isOwn(s[k]) ? DEFAULTS[k] : s[k]));
-  return `${location.origin}${location.pathname}#${q}`;
+  return `${NATIVE ? SITE : location.origin + location.pathname}#${q}`;   // links from the app point at the website
 }
 // A link opened while a timer runs waits until that timer is over.
 let pending = '';
@@ -161,7 +166,8 @@ function arm() {
 // ---------- Keeping the screen on ----------
 let lock = null;
 async function awake() {
-  const want = clock.phase === 'running' && !document.hidden;
+  const want = clock.phase === 'running' && !document.hidden, k = plugin('KeepAwake');
+  if (k) { (want ? k.keepAwake() : k.allowSleep()).catch(() => {}); return; }
   try {
     if (want && !lock && navigator.wakeLock) {
       lock = await navigator.wakeLock.request('screen');
@@ -473,4 +479,12 @@ loadPhotos().then(() => {
   if (clock.load(store.get(RUN))) { myRun = clock.id; beat(); keep(); awake(); } else { applyLink(); }
   dropMissing(); render();
 });
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+// The phone's back button. It never leaves a running timer, and never stops one.
+plugin('App')?.addListener('backButton', () => {
+  if (!gate.hidden) $('gate-back').click();
+  else if (!controls.hidden) closeControls();
+  else if (!settings.hidden) closeSettings();
+  else if (!active()) plugin('App').minimizeApp();
+});
+// The app already has its files on the phone, so only the website needs the offline copy.
+if (!NATIVE && 'serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});

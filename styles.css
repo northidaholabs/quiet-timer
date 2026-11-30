@@ -47,7 +47,7 @@ a { color: inherit; }
 
 /* ---------- Child screen ---------- */
 #child { height: 100vh; height: 100dvh; min-height: 340px; display: flex; flex-direction: column; gap: 8px; user-select: none; -webkit-user-select: none; touch-action: manipulation;
-  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+  padding: max(12px, var(--safe-area-inset-top, env(safe-area-inset-top, 0px))) max(16px, var(--safe-area-inset-right, env(safe-area-inset-right, 0px))) max(16px, var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))) max(16px, var(--safe-area-inset-left, env(safe-area-inset-left, 0px))); }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
 .tool { width: 80px; height: 80px; flex: none; display: grid; place-items: center; background: var(--panel); border: 2px solid var(--soft); border-radius: 22px; }
 .tool svg { width: 44px; height: 44px; fill: currentColor; }
@@ -133,7 +133,7 @@ a { color: inherit; }
 .plain { background: transparent; border: 2px solid var(--soft); }
 
 /* ---------- Grown-ups screen ---------- */
-#settings { min-height: 100dvh; padding: max(16px, env(safe-area-inset-top)) 16px 48px; }
+#settings { min-height: 100dvh; padding: max(16px, var(--safe-area-inset-top, env(safe-area-inset-top, 0px))) 16px 48px; }
 .sheet { max-width: 680px; margin: 0 auto; }
 .head { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: var(--bg); padding: 8px 0; z-index: 1; }
 h1 { font-size: 28px; margin: 0; }
