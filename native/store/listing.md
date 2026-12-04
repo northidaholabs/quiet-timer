@@ -13,7 +13,7 @@ Quiet Timer for Kids
 **Short description** (limit 80)
 
 ```
-A picture timer. An animal walks to what comes next. Nothing collected.
+Watch an animal walk to what comes next. The app collects nothing.
 ```
 
 **Full description** (limit 4,000)
@@ -27,7 +27,7 @@ FOR KIDS
 • Six animals to pick from: frog, cat, puffer fish, penguin, bunny and a one-eyed monster
 • Each animal makes its own noise at the end
 • A picture of what comes next, always in view
-• Nothing to read
+• No reading needed: the words under the pictures can be turned off
 
 FOR GROWN-UPS
 • Countdown: 30 seconds to 60 minutes
@@ -44,7 +44,7 @@ No accounts, no ads, no tracking, no in-app purchases. The app has no internet p
 GOOD TO KNOW
 Keep the timer on screen. It may not ring while the phone is locked or another app is open. The time itself stays right.
 
-Made by North Idaho Labs in Moscow, Idaho.
+Made by North Idaho Labs.
 ```
 
 **Release notes for 1.0**
@@ -65,10 +65,11 @@ Screenshots: 1 start, 2 the penguin halfway, 3 finished, 4 taking turns, 5 the q
 
 ## Store settings
 
-- **App or game:** App. **Free or paid:** Jim decides (Google Play never lets a free app become paid later).
-- **Category:** Parenting or Education.
-- **Contact email:** required and shown publicly. Use a project address, not a personal one.
-- **Website:** https://timer.northidaholabs.com/
+- **App or game:** App
+- **Price:** Free
+- **Category:** Parenting
+- **Contact email:** contact@northidaholabs.com
+- **Website:** https://timer.northidaholabs.com
 - **Privacy policy:** `https://timer.northidaholabs.com/privacy.html` (covers the website and the app). The app's own copy is `native/privacy-app.html`.
 
 ## Policy forms
